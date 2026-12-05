@@ -46,6 +46,11 @@ def next_generation(world):
                 new_world[x][y] = 1
     return new_world
 
+def is_cell_alive(world, x, y):
+    """Check if a cell is alive in the world.
+    """
+    return world[x][y] == 1
+
 def calculate_neighbours(world, x, y): 
     """Calculate the number of live neighbours for a given cell in the world.
     """

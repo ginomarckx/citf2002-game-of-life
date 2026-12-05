@@ -3,7 +3,7 @@
 This starts successfully before the exercise, but does NOT implement Game of Life.
 """
 
-from game_of_life import add_blinker, add_block, create_empty_world, next_generation
+from game_of_life import add_blinker, add_block, create_empty_world, is_cell_alive, next_generation
 
 def print_world(world):
     """Print the world to the console.
@@ -36,13 +36,13 @@ def main():
     # add_block(world, 1, 1)
     add_blinker(world, 1, 2)
 
-    # print("\nInitial world:")
-    # print_world(world)
-    # print("\nNext generation:")
-    # print_world(next_generation(world))
+    print("\nInitial world:")
+    print_world(world)
+
+    print(f"Is cell (2, 2) alive? {is_cell_alive(world, 2, 2)}")
+    print(f"Is cell (2, 3) alive? {is_cell_alive(world, 2, 3)}")
 
     run_generations(world, 5)
-
 
 if __name__ == "__main__":
     main()
