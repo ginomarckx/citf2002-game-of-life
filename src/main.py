@@ -16,6 +16,14 @@ def print_world(world):
                 print(".", end="")
         print()
 
+def run_generations(world, generations):
+    """Run the given number of generations on the world.
+    """
+    for i in range(generations):
+        print(f"\nGeneration {i + 1}:")
+        world = next_generation(world)
+        print_world(world)
+
 def main():
     print("CITF 2002 - Session 1: Game of Life")
 
@@ -28,10 +36,12 @@ def main():
     # add_block(world, 1, 1)
     add_blinker(world, 1, 2)
 
-    print("\nInitial world:")
-    print_world(world)
-    print("\nNext generation:")
-    print_world(next_generation(world))
+    # print("\nInitial world:")
+    # print_world(world)
+    # print("\nNext generation:")
+    # print_world(next_generation(world))
+
+    run_generations(world, 5)
 
 
 if __name__ == "__main__":
