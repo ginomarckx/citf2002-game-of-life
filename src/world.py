@@ -1,14 +1,15 @@
 class World:
     "A world in Conway's Game of Life"
 
-    def __init__(self, width, height, living_cells = {}, toroid = False):
+    def __init__(self, width, height, living_cells = {}, toroid = False, rule_b = False):
         """Initialize a world.
 
         Args:
             width: the number of columns in the world.
             height: the number of rows in the world.
             living_cells: a set of (x, y) coordinates for live cells.
-            toroidal: if True, neighbours over the edge wrap to the opposite side.
+            toroid: if True, neighbours over the edge wrap to the opposite side.
+            rule_b: if True, the world uses rule_b instead of Conway's rules.
 
         Returns:
             A newly initialized world.
@@ -17,6 +18,7 @@ class World:
         self.height = height
         self._living_cells = set(living_cells)
         self._toroid = toroid
+        self._rule_b = rule_b
 
     def is_alive(self, x, y):
         """Returns true if cell (x, y) is alive."""
@@ -42,8 +44,14 @@ class World:
 
     def _next_generation_for_cell(self, x, y):
         if self.is_alive(x, y):
-            return self._count_neighbours(x, y) in [2, 3]
-        return self._count_neighbours(x, y) == 3
+            if self._rule_b:
+                return self._count_neighbours(x, y) in [2, 3, 4]
+            else:
+                return self._count_neighbours(x, y) in [2, 3]
+        if self._rule_b:
+            return self._count_neighbours(x, y) in [3, 6]
+        else:
+            return self._count_neighbours(x, y) == 3
 
     def _count_neighbours(self, x, y):
         return sum (n in self._living_cells for n in self.neighbours(x, y))
