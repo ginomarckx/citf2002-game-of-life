@@ -4,7 +4,7 @@ This starts successfully before the exercise, but does NOT implement Game of Lif
 """
 
 from world import World
-from patterns import block_at, blinker_at
+from patterns import block_at, blinker_at, glider_at
 
 def print_world(world):
     """Print the world to the console."""
@@ -23,7 +23,8 @@ def run_generations(world, generations):
 def main():
     print("CITF 2002 - Session 2: Game of Life")
 
-    world = World(5, 5, blinker_at(1, 2))
+    world = World(5, 5, glider_at(2, 2), toroid = True)
+    # world = World(5, 5, glider_at(0, 0))
 
     print("\nInitial world:")
     print_world(world)

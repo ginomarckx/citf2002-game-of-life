@@ -1,13 +1,14 @@
 class World:
     "A world in Conway's Game of Life"
-    
-    def __init__(self, width, height, living_cells = {}):
+
+    def __init__(self, width, height, living_cells = {}, toroid = False):
         """Initialize a world.
 
         Args:
             width: the number of columns in the world.
             height: the number of rows in the world.
             living_cells: a set of (x, y) coordinates for live cells.
+            toroidal: if True, neighbours over the edge wrap to the opposite side.
 
         Returns:
             A newly initialized world.
@@ -15,6 +16,7 @@ class World:
         self.width = width
         self.height = height
         self._living_cells = set(living_cells)
+        self._toroid = toroid
 
     def is_alive(self, x, y):
         """Returns true if cell (x, y) is alive."""
@@ -27,7 +29,16 @@ class World:
     def next_generation(self):
         """Returns the next generation of the world."""
         living_cells = [(x, y) for x in range(self.width) for y in range(self.height) if self._next_generation_for_cell(x, y)]
-        return World(self.width, self.height, set(living_cells))
+        return World(self.width, self.height, set(living_cells), toroid = self._toroid)
+
+    def neighbours(self, x, y):
+        """Returns a list of all neighbouring cell coordinates."""
+        if self._toroid:
+            return list(map(lambda n: ((self.width + n[0]) % self.width, (self.height + n[1]) % self.height), self._neighbours(x, y)))
+        return [(col, row) for (col, row) in self._neighbours(x, y) if 0 <= col < self.width and 0 <= row < self.height]
+
+    def _neighbours(self, x, y):
+        return [(col, row) for col in range(x - 1, x + 2) for row in range(y - 1, y + 2) if not (col == x and row == y)]
 
     def _next_generation_for_cell(self, x, y):
         if self.is_alive(x, y):
@@ -35,7 +46,4 @@ class World:
         return self._count_neighbours(x, y) == 3
 
     def _count_neighbours(self, x, y):
-        return sum (n in self._living_cells for n in self._neighbours(x, y))
-
-    def _neighbours(self, x, y):
-        return [(col, row) for col in range(x - 1, x + 2) for row in range(y - 1, y + 2) if not (col == x and row == y)]
+        return sum (n in self._living_cells for n in self.neighbours(x, y))
