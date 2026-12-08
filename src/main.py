@@ -4,12 +4,13 @@ This starts successfully before the exercise, but does NOT implement Game of Lif
 """
 
 from world import World
+from board_shape import Fixed, Toroid
 from patterns import block_at, blinker_at, glider_at
 
 def print_world(world):
     """Print the world to the console."""
-    for y in range(world.height):
-        for x in range(world.width):
+    for y in range(world.shape.height):
+        for x in range(world.shape.width):
             print("0" if world.is_alive(x, y) else ".", end = "")
         print()
 
@@ -23,8 +24,8 @@ def run_generations(world, generations):
 def main():
     print("CITF 2002 - Session 2: Game of Life")
 
-    world = World(5, 5, glider_at(2, 2), toroid = True)
-    # world = World(5, 5, glider_at(0, 0))
+    world = World(glider_at(2, 2), Toroid(5, 5))
+    # world = World(glider_at(0, 0), Fixed(5, 5))
 
     print("\nInitial world:")
     print_world(world)
