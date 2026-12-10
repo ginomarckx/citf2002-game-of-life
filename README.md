@@ -1,10 +1,10 @@
 # CITF 2002 - Session 4: Game of Life
 
-**Single Responsibility Principle (SRP)**
+**Open/Closed Principle (OCP)**
 
 ## About this checkpoint
 
-Rendering has been extracted into a separate function, reducing the responsibilities of the Game class. This checkpoint demonstrates how separating responsibilities can improve cohesion, readability and maintainability while preserving existing behaviour.
+Rendering responsibilities have been extracted into separate renderer classes. This checkpoint demonstrates how collaborating objects and polymorphism can accommodate variations in rendering behaviour while reducing the need to modify existing simulation logic.
 
 ## Conway's Game of Life
 
