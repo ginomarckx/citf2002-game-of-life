@@ -1,124 +1,123 @@
-# CITF 2002 - Session 1: Game of Life
+# CITF 2002 - Session 2: Game of Life
 
-**Build it with what you know.**
+**Objects and encapsulation**
 
-Welcome to Session 1 of Object-Oriented Programming and Software Design. Your task is to implement **Conway's Game of Life** using the Python skills you already have from CITF 2001.
+## About this checkpoint
 
-This repository is a starting point, **not a solution**. The exercise deliberately does not prescribe a data representation, a set of functions, or a class hierarchy. You make those design decisions with your partner, then compare them with others.
+The procedural implementation has been refactored to introduce the World class, encapsulating state and behaviour. Automated tests provide feedback when changing the implementation.
 
-## Before class: verify your environment
+## Conway's Game of Life
 
-You need:
+Conway's Game of Life is a cellular automaton in which
+a world consists of a rectangular grid of cells.
 
-- Your working Python environment from CITF 2001.
-- Your usual editor or IDE (for example, VS Code).
-- Access to this repository and the Session 1 Student Workbook.
+Each cell is either alive or dead. The world evolves
+through successive generations according to a set
+of rules.
 
-**No new packages or dependencies are required.** In particular, you do **not** need `pytest` for Session 1.
+### Neighbours
 
-From the repository root, run:
+Each cell has up to eight neighbouring positions:
 
-```bash
-python scripts/check_environment.py
-```
+- Horizontally adjacent cells (left and right).
+- Vertically adjacent cells (above and below).
+- Diagonally adjacent cells.
 
-On systems where the command is `python3`, use:
+A cell is not considered its own neighbour.
 
-```bash
-python3 scripts/check_environment.py
-```
+### Original Game of Life rules
 
-The script checks that Python can run and that the provided example patterns have valid dimensions and characters. It does not test or solve the game.
+The original rules defined by John Conway are:
 
-Then run:
+1. **Underpopulation:** A living cell with fewer than
+   two living neighbours dies.
+2. **Survival:** A living cell with two or three living
+   neighbours stays alive.
+3. **Overpopulation:** A living cell with more than
+   three living neighbours dies.
+4. **Reproduction:** A dead cell with exactly three
+   living neighbours becomes alive.
+
+In all other circumstances, a dead cell remains dead.
+
+| Living neighbours | Currently alive | Currently dead |
+| --- | --- | --- |
+| 0 or 1 | Dies | Stays dead |
+| 2 | Survives | Stays dead |
+| 3 | Survives | Becomes alive |
+| 4 to 8 | Dies | Stays dead |
+
+### Calculating the next generation
+
+Every cell's next state must be calculated using
+the state of the current generation.
+
+All changes take effect simultaneously. Changing
+cells while calculating their neighbours can produce
+incorrect results.
+
+### World boundaries
+
+The initial implementation uses a finite rectangular
+world with fixed boundaries. Positions outside the
+world are considered dead.
+
+## Reference patterns
+
+The text files in the `patterns/` directory contain
+example initial worlds.
+
+- `O` represents a living cell.
+- `.` represents a dead cell.
+- Each line represents one row of the world.
+
+| File | Size | Behaviour |
+| --- | --- | --- |
+| `patterns/block.txt` | 5 x 5 | Stable pattern |
+| `patterns/blinker.txt` | 5 x 5 | Oscillator |
+| `patterns/beacon.txt` | 6 x 6 | Larger oscillator |
+| `patterns/glider.txt` | 5 x 5 | Moving pattern |
+
+These patterns can be used to explore and verify
+the behaviour of the implementation.
+
+## Run the application
+
+From the repository root:
 
 ```bash
 python src/main.py
 ```
 
-You should see a starter message. This confirms that the file can execute; the game is **not implemented yet**.
+Use `python3` instead of `python` if required by
+your environment.
 
-## Your challenge
+## Run the automated tests
 
-Write a program that can:
+Install pytest in your Python environment if needed:
 
-1. Represent a finite rectangular world of live and dead positions.
-2. Count the live neighbours of a location (at most eight).
-3. Apply the four Game of Life rules to determine its next state.
-4. Calculate an entire next generation using only the **current** generation (simultaneous updates).
-5. Display or inspect enough information to verify that the result is correct.
-
-For today's board, positions beyond the edge are considered **dead**; the board does **not** wrap.
-
-Coordinates in the workbook are `(row, column)`, starting at `(0, 0)` in the upper-left corner.
-
-### Implementation freedom
-
-You can use lists, sets, dictionaries, or another sensible representation. You can organize the program into functions and other parts as you find useful. **There is no OOP requirement** and no recommended class structure.
-
-The starter includes one placeholder `next_generation(world)` function purely as an entry point. You may change its parameters, return value, or location if your design justifies it. You may add whatever other functions or files you need.
-
-## Suggested checkpoints
-
-- [ ] Represent and display a starting world.
-- [ ] Count neighbours correctly at the centre and at the boundary.
-- [ ] Determine the next state of a location.
-- [ ] Calculate the complete next generation without changing the input mid-calculation.
-- [ ] Demonstrate the **Block** and **Blinker** examples from the workbook.
-- [ ] Record at least one design decision and one difficulty in the Design Pressure Log.
-
-## Reference patterns
-
-Text files in `patterns/` use:
-
-- `O` = live position
-- `.` = dead position
-- one line = one row, top to bottom
-- the first character in each line = column 0
-
-| File | Size | Purpose |
-|---|---|---|
-| `patterns/block.txt` | 5 x 5 | Stable pattern |
-| `patterns/blinker.txt` | 5 x 5 | Oscillator |
-| `patterns/beacon.txt` | 6 x 6 | Larger oscillator / stretch |
-| `patterns/glider.txt` | 5 x 5 | Moving pattern / stretch |
-
-These files contain **initial worlds**, not expected solutions. You may copy them into your chosen representation manually. Reading text files is not a requirement for this session.
-
-Use the workbook's *Make the behaviour visible* examples to check the expected next generation.
-
-## Keep a record of your design choices
-
-As you work, notice:
-
-- What data are you repeatedly passing between functions?
-- Which parts of your program know the world representation?
-- Where do you have repeated logic?
-- What would be hardest to change?
-- How do you know your solution is correct?
-
-Do not feel obliged to fix every issue now. Keep your code and your Design Pressure Log; both are needed in Session 2.
-
-## Working in pairs
-
-Rotate **Driver** and **Navigator** roughly every 20-25 minutes. Both people should be able to explain the result. Use the pair-programming guide in your Student Workbook.
-
-## Folder structure
-
-```text
-citf2002-session01-game-of-life/
-  README.md
-  .gitignore
-  src/
-    game_of_life.py
-    main.py
-  patterns/
-    block.txt
-    blinker.txt
-    beacon.txt
-    glider.txt
-  scripts/
-    check_environment.py
+```bash
+python -m pip install pytest
 ```
 
-**Do not look for the 'ideal OOP implementation'.** The purpose of this first lab is to build something that works and gather real experience to use in subsequent sessions.
+Run the tests from the repository root:
+
+```bash
+python -m pytest
+```
+
+## Exercises
+
+Refer to the Session 2 Student Workbook for exercises and instructions.
+
+When working on the exercises, consider:
+
+- Which parts of the implementation are responsible
+  for which behaviour?
+- What assumptions does the implementation make?
+- How difficult would it be to accommodate a new
+  requirement?
+- How can you verify that the behaviour is correct?
+
+Keep track of your design decisions and observations
+in your Design Pressure Log.
