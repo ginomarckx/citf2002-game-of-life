@@ -1,10 +1,10 @@
 # CITF 2002 - Session 4: Game of Life
 
-**Session 4 starting checkpoint**
+**Change requests: rendering styles**
 
 ## About this checkpoint
 
-The Game class coordinates running generations and rendering the world. The World class collaborates with board shape and rule objects while exposing its dimensions without exposing the underlying shape.
+The Game of Life application has been extended to support classic and contrast rendering styles. This new requirement introduces additional responsibilities into the existing implementation and provides an opportunity to examine how rendering and simulation behaviour are organized.
 
 ## Conway's Game of Life
 
