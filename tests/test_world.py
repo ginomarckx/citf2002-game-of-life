@@ -27,30 +27,30 @@ def test_is_alive_is_true_for_living_cell(shape_class):
     assert world.is_alive(0, 0)
 
 def test_is_alive_is_false_for_dead_cell(shape_class):
-    world = World({}, shape_class(1, 1)
+    world = World({}, shape_class(1, 1))
     assert not world.is_alive(0, 0)
 
 #
 # Test next generation
 #
 
-def test_next_generation_block_is_block(state_class):
+def test_next_generation_block_is_block(shape_class):
     block = """....
                  .00.
                  .00.
                  ...."""
-    world = World(of_pattern(block), state_class(4, 4))
+    world = World(of_pattern(block), shape_class(4, 4))
     next_gen = world.next_generation()
     assert next_gen.count() == 4
     assert_pattern(next_gen, block)
 
-def test_next_generation_blinker_is_rotated_blinker(state_class):
+def test_next_generation_blinker_is_rotated_blinker(shape_class):
     blinker_horizontal = """.....
                  .....
                  .000.
                  .....
                  ....."""
-    world = World(of_pattern(blinker_horizontal), state_class(5, 5))
+    world = World(of_pattern(blinker_horizontal), shape_class(5, 5))
     next_gen = world.next_generation()
     assert next_gen.count() == 3
 
