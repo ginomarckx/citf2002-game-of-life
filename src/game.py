@@ -7,9 +7,9 @@ class Game:
         """Render the world into a string."""
         alive_char, dead_char = "O", "."
         rows = []
-        for row in range(world.shape.height):
+        for row in range(world.height()):
             line = ""
-            for col in range(world.shape.width):
+            for col in range(world.width()):
                 if world.is_alive(row, col):
                     line += alive_char
                 else:

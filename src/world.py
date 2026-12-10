@@ -16,8 +16,16 @@ class World:
             A newly initialized world.
         """
         self._living_cells = set(living_cells)
-        self.shape = shape
+        self._shape = shape
         self._rules = rules
+
+    def width(self):
+        """Retiurns the width of the world"""
+        return self._shape.width
+
+    def height(self):
+        """Returns the height of the world"""
+        return self._shape.height
 
     def is_alive(self, x, y):
         """Returns true if cell (x, y) is alive."""
@@ -29,11 +37,11 @@ class World:
 
     def next_generation(self):
         """Returns the next generation of the world."""
-        living_cells = [(x, y) for x in range(self.shape.width) for y in range(self.shape.height) if self._next_generation_for_cell(x, y)]
-        return World(living_cells, self.shape, self._rules)
+        living_cells = [(x, y) for x in range(self._shape.width) for y in range(self._shape.height) if self._next_generation_for_cell(x, y)]
+        return World(living_cells, self._shape, self._rules)
 
     def _next_generation_for_cell(self, x, y):
         return self._rules.next_generation(self.is_alive(x, y), self._count_neighbours(x, y))
 
     def _count_neighbours(self, x, y):
-        return len([(col, row) for (col, row) in self.shape.neighbours_of(x, y) if (col, row) in self._living_cells])
+        return len([(col, row) for (col, row) in self._shape.neighbours_of(x, y) if (col, row) in self._living_cells])
