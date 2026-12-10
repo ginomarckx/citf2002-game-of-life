@@ -5,7 +5,13 @@ class Game:
 
     def render(self, world):
         """Render the world into a string."""
-        alive_char, dead_char = "O", "."
+        if self._style == "contrast":
+            alive_char, dead_char = "X", "_"
+        elif self._style == "classic":
+            alive_char, dead_char = "O", "."
+        else:
+            raise ValueError("style must be one of [classic, contrast]")
+
         rows = []
         for row in range(world.height()):
             line = ""

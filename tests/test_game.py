@@ -7,6 +7,9 @@ def test_classic_rendering():
     world = World(block_at(1, 1), Fixed(5, 5))
     assert Game(world).run(1) == [".....\n.OO..\n.OO..\n.....\n....."]
 
+def test_contrast_rendering():
+    world = World(block_at(1, 1), Fixed(5, 5))
+    assert Game(world, "contrast").run(1) == ["_____\n_XX__\n_XX__\n_____\n_____"]
 
 def test_two_generations():
     world = World(blinker_at(1, 2), Fixed(5, 5))
