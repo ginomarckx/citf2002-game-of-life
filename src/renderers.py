@@ -1,11 +1,4 @@
-def render_grid(world, style):
-    if style == "contrast":
-        alive_char, dead_char = "X", "_"
-    elif style == "classic":
-        alive_char, dead_char = "O", "."
-    else:
-        raise ValueError("style must be one of [classic, contrast]")
-
+def render_grid(world, alive_char, dead_char):
     rows = []
     for row in range(world.height()):
         line = ""
@@ -16,3 +9,11 @@ def render_grid(world, style):
                 line += dead_char
         rows.append(line)
     return "\n".join(rows)
+
+class ClassicRenderer:
+    def render(self, world):
+        return render_grid(world, "O", ".")
+
+class ContrastRenderer:
+    def render(self, world):
+        return render_grid(world, "X", "_")

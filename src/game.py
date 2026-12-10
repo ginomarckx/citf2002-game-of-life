@@ -1,13 +1,13 @@
-from renderers import render_grid
+from renderers import ClassicRenderer, ContrastRenderer
 
 class Game:
-    def __init__(self, world, style = "classic"):
+    def __init__(self, world, renderer = None):
         self._world = world
-        self._style = style
+        self._renderer = renderer or ClassicRenderer()
 
     def render(self, world):
         """Render the world into a string."""
-        return render_grid(world, self._style)
+        return self._renderer.render(world)
 
     def run(self, generations):
         """Run the given number of generations on the world."""
