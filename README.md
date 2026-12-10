@@ -1,10 +1,10 @@
 # CITF 2002 - Session 4: Game of Life
 
-**Change requests: rendering styles**
+**Single Responsibility Principle (SRP)**
 
 ## About this checkpoint
 
-The Game of Life application has been extended to support classic and contrast rendering styles. This new requirement introduces additional responsibilities into the existing implementation and provides an opportunity to examine how rendering and simulation behaviour are organized.
+Rendering has been extracted into a separate function, reducing the responsibilities of the Game class. This checkpoint demonstrates how separating responsibilities can improve cohesion, readability and maintainability while preserving existing behaviour.
 
 ## Conway's Game of Life
 
