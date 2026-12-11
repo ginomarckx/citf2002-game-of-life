@@ -1,7 +1,7 @@
 from game import Game
 from world import World
 from board_shape import Fixed
-from renderers import ContrastRenderer
+from renderers import ContrastRenderer, SummaryRenderer
 from patterns import block_at, blinker_at
 
 def test_classic_rendering():
@@ -22,3 +22,7 @@ def test_two_generations():
 def test_zero_generations():
     world = World(block_at(1, 1), Fixed(5, 5))
     assert Game(world).run(0) == []
+
+def test_symmary_rendering_for_single_cell():
+    world = World(blinker_at(1, 2), Fixed(5, 5))
+    assert Game(world, SummaryRenderer()).run(2) == ["Generation 1: 3 live cells", "Generation 2: 3 live cells"]

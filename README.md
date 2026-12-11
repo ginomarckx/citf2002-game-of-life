@@ -1,6 +1,6 @@
 # CITF 2002 - Session 4: Game of Life
 
-**Open/Closed Principle (OCP)**
+**Applying solid in practice**
 
 ## About this checkpoint
 

@@ -5,9 +5,9 @@ class Game:
         self._world = world
         self._renderer = renderer or ClassicRenderer()
 
-    def render(self, world):
+    def render(self, world, generation):
         """Render the world into a string."""
-        return self._renderer.render(world)
+        return self._renderer.render(world, generation)
 
     def run(self, generations):
         """Run the given number of generations on the world."""
@@ -15,5 +15,5 @@ class Game:
         outputs = []
         for generation in range(generations):
             world = world.next_generation()
-            outputs.append(self.render(world))
+            outputs.append(self.render(world, generation + 1))
         return outputs
