@@ -4,7 +4,7 @@ from rules import ConwayRules
 class World:
     "A world in Conway's Game of Life"
 
-    def __init__(self, living_cells = {}, shape = Fixed(10, 10), rules = ConwayRules()):
+    def __init__(self, living_cells = {}, shape = Fixed(10, 10), rules = ConwayRules(), generation = 0):
         """Initialize a world.
 
         Args:
@@ -18,6 +18,7 @@ class World:
         self._living_cells = set(living_cells)
         self._shape = shape
         self._rules = rules
+        self._generation = generation
 
     def width(self):
         """Retiurns the width of the world"""
@@ -26,6 +27,10 @@ class World:
     def height(self):
         """Returns the height of the world"""
         return self._shape.height
+
+    def generation(self):
+        """Returns the generation of this world"""
+        return self._generation
 
     def is_alive(self, x, y):
         """Returns true if cell (x, y) is alive."""
@@ -38,7 +43,7 @@ class World:
     def next_generation(self):
         """Returns the next generation of the world."""
         living_cells = [(x, y) for x in range(self._shape.width) for y in range(self._shape.height) if self._next_generation_for_cell(x, y)]
-        return World(living_cells, self._shape, self._rules)
+        return World(living_cells, self._shape, self._rules, self._generation + 1)
 
     def _next_generation_for_cell(self, x, y):
         return self._rules.next_generation(self.is_alive(x, y), self._count_neighbours(x, y))
